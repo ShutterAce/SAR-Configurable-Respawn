@@ -1,0 +1,8 @@
+GameProject {
+ ID "SARConfigurableRespawn"
+ GUID "6AFD6DA691310E0E"
+ TITLE "SAR Configurable Respawn"
+ Dependencies {
+  "58D0FB3206B6F859"
+ }
+}
