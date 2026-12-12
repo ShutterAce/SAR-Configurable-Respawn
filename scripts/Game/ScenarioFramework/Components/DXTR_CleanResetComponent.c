@@ -105,10 +105,22 @@ class DXTR_CleanResetComponent : ScriptComponent
 			if (!slot)
 				continue;
 
-			AIGroup group = AIGroup.Cast(slot.GetSpawnedEntity());
+			IEntity spawned = slot.GetSpawnedEntity();
+			AIGroup group = AIGroup.Cast(spawned);
+			if (!group && spawned)
+			{
+				AIControlComponent control = AIControlComponent.Cast(spawned.FindComponent(AIControlComponent));
+				if (control)
+				{
+					AIAgent soloAgent = control.GetControlAIAgent();
+					if (soloAgent)
+						group = soloAgent.GetParentGroup();
+				}
+			}
+
 			if (!group)
 				continue;
-
+			
 			array<AIAgent> agents = {};
 			group.GetAgents(agents);
 			foreach (AIAgent agent : agents)
